@@ -458,6 +458,33 @@ header .tagline{font-size:10.5px;color:#5b554b}
 .skyhero .herocta{margin-top:auto;align-self:flex-start}
 @media(max-width:430px){.skyhero{min-height:328px}.skyhero h1{font-size:30px}}
 @media(max-width:380px){.logoLockup{min-width:182px;padding:5px 12px 5px 8px;gap:7px}.logoLockup img{width:78px;height:46px}.logoWords .brand{font-size:23px}.logoWords .realestate{font-size:7.5px;letter-spacing:2.6px}}
+
+/* ===== v1.10: light glassy blue + organised Staff & Services on home ===== */
+:root{--sky:#A8D4F5;--sky2:#D9EDFB;--deep:#1D6FA5;--deep2:#155E8A;--grad:linear-gradient(145deg,rgba(255,255,255,.96) 0%,rgba(223,242,254,.92) 34%,rgba(168,212,245,.88) 72%,rgba(127,184,230,.92) 100%);--medal:0 8px 20px rgba(127,184,230,.34),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -8px 16px rgba(127,184,230,.28)}
+.tile .ic,.catTile .ic,.menuitem .mic,.empty .ic,.notif .nic,.stat .ic,.adTab .ic,header .iconbtn,nav.bottom button.on .ic,.stattile .icn,.hero h1 .icn,h2 .icn,#ptr{color:#155E8A;border-color:rgba(255,255,255,.85);backdrop-filter:blur(12px) saturate(1.35);-webkit-backdrop-filter:blur(12px) saturate(1.35)}
+.tile:active .ic,.catTile:active .ic,.menuitem:active .mic,nav.bottom button:active .ic,header .iconbtn:active{color:#0B4F7C;box-shadow:0 0 0 6px rgba(168,212,245,.38),0 0 24px rgba(168,212,245,.72),inset 0 1px 0 #fff}
+.menuitem .mic.gold,.prem-ic,.tile.on .ic,.catTile.on .ic,.adTab.on .ic{color:#3A2703}
+.logoWords .bBlue{color:#38BDF8}
+.logoLockup{border-color:rgba(125,211,252,.75);box-shadow:0 12px 28px rgba(5,6,7,.3),0 0 0 4px rgba(125,211,252,.16),inset 0 1px 0 rgba(255,255,255,.16)}
+.seeall,.chip .icn,label .icn,.mut .icn,p .icn,.statpill .icn,.mediabadge .icn,.btn.ghost .icn,.searchpill>.icn,.locrow .loc .small .icn,.locrow .loc .big .icn,.circlebtn,nav.bottom button .ic,.langchev{color:#1D6FA5}
+.circlebtn.black{color:#fff}
+.staffHome{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(239,230,218,.9));border:1px solid var(--line);border-radius:30px;padding:18px;margin:18px 0 6px;box-shadow:var(--shadow)}
+.staffHomeHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.staffHomeHead .sic{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:17px;background:var(--grad);border:1px solid rgba(255,255,255,.85);color:#155E8A;box-shadow:var(--medal)}
+.staffHomeHead .sic .icn{width:27px;height:27px}
+.staffHomeHead h2{margin:0;font-size:20px;font-weight:900;line-height:1.25}
+.staffHomeHead p{margin:3px 0 0;color:var(--mut);font-size:13px;line-height:1.5}
+.staffGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.staffTile{display:flex;align-items:center;gap:10px;min-height:68px;padding:10px 11px;border-radius:22px;border:1px solid #D8EAF8;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(223,242,254,.72));box-shadow:0 7px 18px rgba(60,45,25,.06),inset 0 1px 0 #fff;cursor:pointer;font:inherit;color:#111;text-align:start}
+.staffTile:active{transform:scale(.98)}
+.staffTile .ic{width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:15px;background:var(--grad);border:1px solid rgba(255,255,255,.85);color:#155E8A;box-shadow:var(--medal)}
+.staffTile .ic .icn{width:24px;height:24px}
+.staffTile .lb{flex:1;min-width:0;font-size:14px;font-weight:800;line-height:1.35}
+.staffTile .cnt{flex:none;min-width:25px;text-align:center;padding:3px 7px;border-radius:999px;background:#111;color:#fff;font-size:12px;font-weight:800}
+.staffTile .go{flex:none;color:#7FB8E6;display:flex}
+.staffTile .go .icn{width:18px;height:18px}
+@media(max-width:380px){.staffHome{padding:15px}.staffGrid{gap:8px}.staffTile{gap:8px;padding:9px;min-height:64px}.staffTile .ic{width:42px;height:42px}.staffTile .lb{font-size:13px}}
+@media(min-width:700px){.staffGrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -753,11 +780,13 @@ async function show(v){
     <div class="secthead" id="bestOffers"><h2>${esc(t("bestOffers"))}</h2>
       <button class="seeall" onclick="filters={type:'',deal:'',q:'',city:'',min:'',max:'',bedrooms:''};show('home')">${esc(t("seeAll"))}</button></div>
     <div id="list"><div class="empty">…</div></div>
-    <div class="card" style="cursor:pointer;margin-top:18px" onclick="go('staff')">
-      <h2>${ic('wrench')} ${esc(t("staff"))}</h2>
-      <p class="mut">${esc(t("staffSub"))}</p>
-      <div class="row">${STAFF_CATS.map(([c,icn])=>`<span class="chip">${ic(icn)} ${esc(t(c))}${boot&&boot.staff_counts&&boot.staff_counts[c]?" · "+boot.staff_counts[c]:""}</span>`).join("")}</div>
-    </div>`;
+    <section class="staffHome">
+      <div class="staffHomeHead"><span class="sic">${ic('wrench')}</span><div><h2>${esc(t("staff"))}</h2><p>${esc(t("staffSub"))}</p></div></div>
+      <div class="staffGrid">
+        <button class="staffTile" onclick="staffFilters.category='';go('staff')"><span class="ic">${ic('users')}</span><span class="lb">${esc(t("all"))}</span><span class="go">${ic('chev','flip')}</span></button>
+        ${STAFF_CATS.map(([c,icn])=>`<button class="staffTile" onclick="staffFilters.category='${c}';go('staff')"><span class="ic">${ic(icn)}</span><span class="lb">${esc(t(c))}</span>${boot&&boot.staff_counts&&boot.staff_counts[c]?`<span class="cnt">${boot.staff_counts[c]}</span>`:`<span class="go">${ic('chev','flip')}</span>`}</button>`).join("")}
+      </div>
+    </section>`;
     const ls=await loadListings();
     const listEl=document.getElementById("list");if(!listEl)return;
     listEl.innerHTML=ls.length?`<div class="grid">${ls.map(listingCard).join("")}</div>`
