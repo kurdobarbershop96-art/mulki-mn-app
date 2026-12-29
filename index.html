@@ -485,6 +485,58 @@ header .tagline{font-size:10.5px;color:#5b554b}
 .staffTile .go .icn{width:18px;height:18px}
 @media(max-width:380px){.staffHome{padding:15px}.staffGrid{gap:8px}.staffTile{gap:8px;padding:9px;min-height:64px}.staffTile .ic{width:42px;height:42px}.staffTile .lb{font-size:13px}}
 @media(min-width:700px){.staffGrid{grid-template-columns:repeat(4,1fr)}}
+
+/* ===== v1.11: glass bar, typing dots, drag-drop, glass profile/tip/ring, zoom-through ===== */
+nav.bottom{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(217,237,251,.58) 55%,rgba(255,255,255,.66));border:1px solid rgba(255,255,255,.9);box-shadow:0 22px 48px rgba(46,127,184,.24),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -12px 24px rgba(127,184,230,.18);backdrop-filter:blur(26px) saturate(1.65);-webkit-backdrop-filter:blur(26px) saturate(1.65);border-radius:999px;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+nav.bottom button{border-radius:999px;padding:4px 2px;transition:transform .18s ease}
+nav.bottom button:active{transform:scale(.94)}
+nav.bottom button .ic{background:linear-gradient(145deg,rgba(255,255,255,.75),rgba(217,237,251,.5));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 5px 14px rgba(127,184,230,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+nav.bottom button.on{color:#0B4F7C;font-weight:900}
+nav.bottom button.on .ic{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(168,212,245,.92));border-color:#fff;box-shadow:0 10px 24px rgba(127,184,230,.48),inset 0 1px 0 #fff,inset 0 -8px 16px rgba(127,184,230,.35);transform:translateY(-3px) scale(1.06)}
+@keyframes zoomThrough{0%{opacity:0;transform:scale(.9) translateY(14px);filter:blur(7px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+#app.pageZoom{animation:zoomThrough .46s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 18%}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+#app .card,#app .tile,#app .staffTile,#app .catTile{animation:riseIn .42s cubic-bezier(.22,1,.36,1) both}
+#app .tiles .tile:nth-child(2),#app .staffGrid .staffTile:nth-child(2){animation-delay:.04s}
+#app .tiles .tile:nth-child(3),#app .staffGrid .staffTile:nth-child(3){animation-delay:.08s}
+#app .staffGrid .staffTile:nth-child(4){animation-delay:.12s}
+#app .staffGrid .staffTile:nth-child(5){animation-delay:.16s}
+#app .staffGrid .staffTile:nth-child(6){animation-delay:.2s}
+.glassCard{background:linear-gradient(150deg,rgba(255,255,255,.86),rgba(217,237,251,.55) 58%,rgba(239,230,218,.72));border:1px solid rgba(255,255,255,.92);box-shadow:0 20px 46px rgba(46,127,184,.17),inset 0 1px 0 rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(1.55);-webkit-backdrop-filter:blur(22px) saturate(1.55);border-radius:30px}
+.profileCard{overflow:hidden;padding:0 0 20px}
+.profileCover{height:118px;position:relative;overflow:hidden}
+.profileCover img{width:100%;height:100%;object-fit:cover;display:block}
+.profileCover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(168,212,245,.08),rgba(255,255,255,.42))}
+.profileAvatar{width:106px;height:106px;margin:-52px auto 4px;position:relative;z-index:2;display:block;border:4px solid rgba(255,255,255,.94);box-shadow:0 16px 36px rgba(46,127,184,.3)}
+.profileCard h2{margin:6px 12px 2px}
+.dropzone{position:relative;display:flex;align-items:center;gap:13px;margin:6px 0 12px;padding:17px 16px;border:2px dashed rgba(127,184,230,.75);border-radius:24px;background:linear-gradient(150deg,rgba(255,255,255,.88),rgba(217,237,251,.62));box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(127,184,230,.16);backdrop-filter:blur(16px) saturate(1.45);-webkit-backdrop-filter:blur(16px) saturate(1.45);cursor:pointer;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.dropzone:hover,.dropzone.drag{border-color:#38BDF8;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(168,212,245,.78));transform:scale(1.012)}
+.dropzone .dzic{width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:17px;background:var(--grad);border:1px solid rgba(255,255,255,.9);color:#155E8A;box-shadow:var(--medal)}
+.dropzone .dzic .icn{width:27px;height:27px}
+.dropzone .dzt{flex:1;min-width:0}
+.dropzone .dzt b{display:block;font-size:15px}
+.dropzone .dzt span{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.45}
+.dropzone input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0}
+.typingRow{display:none;align-items:center;gap:9px;margin:10px 2px 2px;color:#155E8A;font-size:13px;font-weight:700}
+.typingRow.on{display:flex}
+.typingDots{display:inline-flex;gap:5px;padding:11px 14px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(217,237,251,.75));border:1px solid rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(127,184,230,.25),inset 0 1px 0 #fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.typingDots i{width:8px;height:8px;border-radius:50%;background:#38BDF8;animation:typingBounce 1.15s ease-in-out infinite}
+.typingDots i:nth-child(2){animation-delay:.16s;background:#7FB8E6}
+.typingDots i:nth-child(3){animation-delay:.32s;background:#155E8A}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-6px);opacity:1}}
+#glassTip{position:fixed;z-index:90;pointer-events:none;opacity:0;transform:translate(-50%,6px) scale(.96);transition:opacity .18s ease,transform .18s ease;padding:8px 13px;border-radius:999px;background:linear-gradient(145deg,rgba(17,24,32,.86),rgba(21,94,138,.82));border:1px solid rgba(255,255,255,.5);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 14px 34px rgba(7,58,94,.35),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);white-space:nowrap;max-width:88vw;overflow:hidden;text-overflow:ellipsis}
+#glassTip.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast{background:linear-gradient(145deg,rgba(17,24,32,.88),rgba(21,94,138,.84));border:1px solid rgba(255,255,255,.5);box-shadow:0 16px 38px rgba(7,58,94,.34),inset 0 1px 0 rgba(255,255,255,.45);backdrop-filter:blur(20px) saturate(1.55);-webkit-backdrop-filter:blur(20px) saturate(1.55);font-weight:800}
+#ringWrap{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(247,243,236,.42);backdrop-filter:blur(10px) saturate(1.35);-webkit-backdrop-filter:blur(10px) saturate(1.35)}
+#ringWrap.hidden{display:none}
+.ringCard{width:178px;padding:22px 16px 18px;text-align:center;border-radius:32px;background:linear-gradient(150deg,rgba(255,255,255,.9),rgba(217,237,251,.68));border:1px solid rgba(255,255,255,.95);box-shadow:0 26px 60px rgba(46,127,184,.3),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+.ringBox{position:relative;width:104px;height:104px;margin:0 auto}
+.ringBox svg{transform:rotate(-90deg)}
+.ringBg{fill:none;stroke:rgba(168,212,245,.38);stroke-width:10}
+.ringFg{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .28s ease;filter:drop-shadow(0 4px 10px rgba(56,189,248,.55))}
+#ringPct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#0B4F7C}
+#ringLabel{margin-top:12px;font-weight:800;color:#155E8A;font-size:14px}
+@media(prefers-reduced-motion:reduce){#app.pageZoom,#app .card,#app .tile,#app .staffTile,#app .catTile,.typingDots i{animation:none!important}}
 </style>
 </head>
 <body>
@@ -507,7 +559,7 @@ header .tagline{font-size:10.5px;color:#5b554b}
 </div>
 <main id="app"></main>
 <nav class="bottom" id="bottomNav"></nav>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div id="glassTip"></div><div id="ringWrap" class="hidden"><div class="ringCard"><div class="ringBox"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9EDFB"/><stop offset=".55" stop-color="#38BDF8"/><stop offset="1" stop-color="#155E8A"/></linearGradient></defs><circle class="ringBg" cx="52" cy="52" r="44"/><circle class="ringFg" id="ringFg" cx="52" cy="52" r="44"/></svg><div id="ringPct">0%</div></div><div id="ringLabel"></div></div></div>
 <script>
 "use strict";
 /* ===== CONFIG: Mulki Mn live backend (Supabase) ===== */
@@ -591,10 +643,10 @@ wrench:"<path fill='currentColor' stroke='none' d='M14.9 6.1a4.3 4.3 0 0 1 5.6-4
 };
 function ic(name,cls){return `<svg class="icn ${cls||""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[name]||""}</svg>`;}
 const T={
-ckb:{tagline:"کڕین و فرۆشتن و بەکرێدانی موڵک",home:"سەرەکی",search:"گەڕان",favorites:"دڵخوازەکان",messages:"نامەکان",contracts:"گرێبەستەکان",premium:"Premium",profile:"پڕۆفایل",menu:"لیست",addListing:"موڵک زیاد بکە",myListings:"موڵکەکانم",admin:"پانێڵی بەڕێوەبەر",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",logout:"چوونەدەرەوە",personal:"هەژماری کەسی",office:"هەژماری نوسینگە",name:"ناو",officeName:"ناوی نوسینگە",email:"ئیمێڵ",password:"وشەی نهێنی",phone:"ژمارەی مۆبایل",whatsapp:"واتسئاپ",address:"ناونیشان",photo:"وێنەی پڕۆفایل",logo:"لۆگۆی نوسینگە",save:"پاشەکەوت بکە",house:"خانوو",apartment:"شوقە",shop:"دوکان",land:"زەوی",garden:"باخ",agri:"زەوی کشتوکاڵی",sell:"بۆ فرۆشتن",rent:"بۆ بەکرێدان",all:"هەموو",buy:"کڕین",title:"ناونیشانی موڵک",price:"نرخ",city:"شار",area:"گەڕەک / ناوچە",exactAddress:"ناونیشانی ورد",desc:"وەسف",rooms:"ژوور",baths:"حەمام",size:"ڕووبەر (م²)",photos:"وێنەکان",status:"دۆخ",active:"چالاک",sold:"فرۆشرا",rented:"بەکرێدرا",hidden:"شاردراوە",contactOwner:"پەیوەندی بە خاوەن موڵک",sendMessage:"نامە بنێرە",freeMsg:"نامەناردن لەناو ئەپەکە بەخۆڕاییە",locked:"زانیاری پەیوەندی تەنها بۆ بەشداربووانی Premium دەردەکەوێت",unlock:"Premium چالاک بکە",perMonth:"دینار / مانگ",premiumDesc:"بە Premium ژمارە و ئیمێڵ و واتسئاپ و ناونیشانی وردی خاوەن موڵک دەبینیت و دەتوانیت هەر کاتێک هەڵیوەشێنیتەوە.",notYet:"هێشتا بەردەست نییە",payWith:"پارەدان بە",cancelSub:"هەڵوەشاندنەوەی بەشداربوون",premiumUntil:"Premium چالاکە تا",noListings:"هێشتا هیچ موڵکێک نییە. یەکەم کەس بە موڵکەکەت دابنێیت!",noFav:"هێشتا هیچ دڵخوازێک نییە",noMsg:"هێشتا هیچ نامەیەک نییە",noContracts:"هێشتا هیچ گرێبەستێک نییە",needLogin:"سەرەتا بچۆ ژوورەوە یان هەژمار دروست بکە",edit:"دەستکاری",del:"سڕینەوە",back:"گەڕانەوە",send:"ناردن",typeMsg:"نامەکەت بنووسە…",contractKind:"جۆری گرێبەست",rentOut:"بەکرێدان",rentIn:"بەکرێگرتن",draft:"ڕەشنووس",signed:"واژۆکراو",party1:"لایەنی یەکەم",party2:"لایەنی دووەم",idCountry:"وڵاتی ناسنامە",idType:"جۆری ناسنامە",idNumber:"ژمارەی ناسنامە",amount:"بڕی پارە",startDate:"بەرواری دەستپێک",endDate:"بەرواری کۆتایی",notes:"تێبینی",newContract:"گرێبەستی نوێ",minPrice:"کەمترین نرخ",maxPrice:"زۆرترین نرخ",searchPh:"گەڕان بە ناو، گەڕەک…",welcome:"بەخێربێیت بۆ Mulki Mn",heroSub:"خانوو، شوقە، دوکان، زەوی، باخ و زەوی کشتوکاڵی بۆ کڕین و فرۆشتن و بەکرێدان",err:"هەڵەیەک ڕوویدا، دووبارە هەوڵ بدە",saved:"پاشەکەوت کرا ✓",emailExists:"ئەم ئیمێڵە پێشتر تۆمار کراوە",badLogin:"ئیمێڵ یان وشەی نهێنی هەڵەیە",providerOff:"ئەم ڕێگای پارەدانە هێشتا بەردەست نییە",choosePhoto:"وێنە هەڵبژێرە",currency:"دراو",adminSetup:"وشەی نهێنی بەڕێوەبەر دابنێ",adminSetupDesc:"یەکەم جارە پانێڵەکە دەکەیتەوە؛ وشەیەکی نهێنی تایبەت بە خۆت دابنێ و لەبیری مەکە.",users:"بەکارهێنەرەکان",stats:"ئامارەکان",activate:"چالاککردن",extend:"درێژکردنەوە",months:"مانگ",method:"ڕێگای پارەدان",reference:"ژمارەی پارەدان",providers:"ڕێگاکانی پارەدان",connected:"بەستراوە",notConnected:"نەبەستراوە",payments:"پارەدانەکان",changePass:"گۆڕینی وشەی نهێنی",ownListing:"ئەمە موڵکی خۆتە",officeBadge:"نوسینگە",personalBadge:"کەسی"},
-ar:{tagline:"شراء وبيع وتأجير العقارات",home:"الرئيسية",search:"بحث",favorites:"المفضلة",messages:"الرسائل",contracts:"العقود",premium:"Premium",profile:"الملف",menu:"القائمة",addListing:"أضف عقاراً",myListings:"عقاراتي",admin:"لوحة المدير",login:"تسجيل الدخول",register:"إنشاء حساب",logout:"تسجيل الخروج",personal:"حساب شخصي",office:"حساب مكتب عقاري",name:"الاسم",officeName:"اسم المكتب",email:"البريد الإلكتروني",password:"كلمة المرور",phone:"رقم الهاتف",whatsapp:"واتساب",address:"العنوان",photo:"صورة الملف",logo:"شعار المكتب",save:"حفظ",house:"بيت",apartment:"شقة",shop:"محل",land:"أرض",garden:"بستان",agri:"أرض زراعية",sell:"للبيع",rent:"للإيجار",all:"الكل",buy:"شراء",title:"عنوان العقار",price:"السعر",city:"المدينة",area:"الحي / المنطقة",exactAddress:"العنوان الدقيق",desc:"الوصف",rooms:"غرف",baths:"حمامات",size:"المساحة (م²)",photos:"الصور",status:"الحالة",active:"نشط",sold:"مباع",rented:"مؤجر",hidden:"مخفي",contactOwner:"تواصل مع المالك",sendMessage:"أرسل رسالة",freeMsg:"المراسلة داخل التطبيق مجانية",locked:"معلومات التواصل تظهر لمشتركي Premium فقط",unlock:"فعّل Premium",perMonth:"دينار / شهر",premiumDesc:"مع Premium ترى رقم وبريد وواتساب وعنوان المالك الدقيق ويمكنك الإلغاء في أي وقت.",notYet:"غير متاح بعد",payWith:"الدفع عبر",cancelSub:"إلغاء الاشتراك",premiumUntil:"Premium فعال حتى",noListings:"لا توجد عقارات بعد. كن أول من ينشر!",noFav:"لا مفضلة بعد",noMsg:"لا رسائل بعد",noContracts:"لا عقود بعد",needLogin:"سجّل الدخول أو أنشئ حساباً أولاً",edit:"تعديل",del:"حذف",back:"رجوع",send:"إرسال",typeMsg:"اكتب رسالتك…",contractKind:"نوع العقد",rentOut:"تأجير",rentIn:"استئجار",draft:"مسودة",signed:"موقّع",party1:"الطرف الأول",party2:"الطرف الثاني",idCountry:"بلد الهوية",idType:"نوع الهوية",idNumber:"رقم الهوية",amount:"المبلغ",startDate:"تاريخ البدء",endDate:"تاريخ الانتهاء",notes:"ملاحظات",newContract:"عقد جديد",minPrice:"أدنى سعر",maxPrice:"أعلى سعر",searchPh:"ابحث بالاسم أو الحي…",welcome:"مرحباً بك في Mulki Mn",heroSub:"بيوت وشقق ومحلات وأراضٍ وبساتين وأراضٍ زراعية للشراء والبيع والتأجير",err:"حدث خطأ، حاول مجدداً",saved:"تم الحفظ ✓",emailExists:"هذا البريد مسجل مسبقاً",badLogin:"البريد أو كلمة المرور خاطئة",providerOff:"طريقة الدفع هذه غير متاحة بعد",choosePhoto:"اختر صورة",currency:"العملة",adminSetup:"عيّن كلمة مرور المدير",adminSetupDesc:"أول مرة تفتح اللوحة؛ عيّن كلمة مرور خاصة بك ولا تنسها.",users:"المستخدمون",stats:"الإحصائيات",activate:"تفعيل",extend:"تمديد",months:"شهر",method:"طريقة الدفع",reference:"رقم الدفع",providers:"طرق الدفع",connected:"متصل",notConnected:"غير متصل",payments:"المدفوعات",changePass:"تغيير كلمة المرور",ownListing:"هذا عقارك",officeBadge:"مكتب",personalBadge:"شخصي"},
-en:{tagline:"Buy, sell & rent property",home:"Home",search:"Search",favorites:"Favorites",messages:"Messages",contracts:"Contracts",premium:"Premium",profile:"Profile",menu:"Menu",addListing:"Add property",myListings:"My properties",admin:"Admin panel",login:"Log in",register:"Create account",logout:"Log out",personal:"Personal account",office:"Real-estate office",name:"Name",officeName:"Office name",email:"Email",password:"Password",phone:"Mobile number",whatsapp:"WhatsApp",address:"Address",photo:"Profile photo",logo:"Office logo",save:"Save",house:"House",apartment:"Apartment",shop:"Shop",land:"Land",garden:"Garden",agri:"Agricultural land",sell:"For sale",rent:"For rent",all:"All",buy:"Buy",title:"Property title",price:"Price",city:"City",area:"Area / district",exactAddress:"Exact address",desc:"Description",rooms:"Rooms",baths:"Baths",size:"Size (m²)",photos:"Photos",status:"Status",active:"Active",sold:"Sold",rented:"Rented",hidden:"Hidden",contactOwner:"Contact owner",sendMessage:"Send message",freeMsg:"In-app messaging is free",locked:"Contact details are visible to Premium members only",unlock:"Activate Premium",perMonth:"IQD / month",premiumDesc:"With Premium you see the owner's phone, email, WhatsApp and exact address, and you can cancel anytime.",notYet:"Not yet available",payWith:"Pay with",cancelSub:"Cancel subscription",premiumUntil:"Premium active until",noListings:"No properties yet. Be the first to list yours!",noFav:"No favorites yet",noMsg:"No messages yet",noContracts:"No contracts yet",needLogin:"Please log in or create an account first",edit:"Edit",del:"Delete",back:"Back",send:"Send",typeMsg:"Type your message…",contractKind:"Contract type",rentOut:"Rent out",rentIn:"Rent",draft:"Draft",signed:"Signed",party1:"First party",party2:"Second party",idCountry:"ID country",idType:"ID type",idNumber:"ID number",amount:"Amount",startDate:"Start date",endDate:"End date",notes:"Notes",newContract:"New contract",minPrice:"Min price",maxPrice:"Max price",searchPh:"Search title, area…",welcome:"Welcome to Mulki Mn",heroSub:"Houses, apartments, shops, land, gardens and agricultural land to buy, sell and rent",err:"Something went wrong, try again",saved:"Saved ✓",emailExists:"This email is already registered",badLogin:"Wrong email or password",providerOff:"This payment method is not yet available",choosePhoto:"Choose photo",currency:"Currency",adminSetup:"Set admin password",adminSetupDesc:"First time opening the panel; set your own password and do not forget it.",users:"Users",stats:"Statistics",activate:"Activate",extend:"Extend",months:"months",method:"Payment method",reference:"Payment reference",providers:"Payment providers",connected:"Connected",notConnected:"Not connected",payments:"Payments",changePass:"Change password",ownListing:"This is your property",officeBadge:"Office",personalBadge:"Personal"},
-de:{tagline:"Immobilien kaufen, verkaufen & mieten",home:"Start",search:"Suche",favorites:"Favoriten",messages:"Nachrichten",contracts:"Verträge",premium:"Premium",profile:"Profil",menu:"Menü",addListing:"Immobilie hinzufügen",myListings:"Meine Immobilien",admin:"Admin-Bereich",login:"Anmelden",register:"Konto erstellen",logout:"Abmelden",personal:"Privatkonto",office:"Immobilienbüro",name:"Name",officeName:"Büroname",email:"E-Mail",password:"Passwort",phone:"Handynummer",whatsapp:"WhatsApp",address:"Adresse",photo:"Profilfoto",logo:"Bürologo",save:"Speichern",house:"Haus",apartment:"Wohnung",shop:"Geschäft",land:"Grundstück",garden:"Garten",agri:"Ackerland",sell:"Zu verkaufen",rent:"Zu vermieten",all:"Alle",buy:"Kaufen",title:"Titel der Immobilie",price:"Preis",city:"Stadt",area:"Viertel / Gebiet",exactAddress:"Genaue Adresse",desc:"Beschreibung",rooms:"Zimmer",baths:"Bäder",size:"Fläche (m²)",photos:"Fotos",status:"Status",active:"Aktiv",sold:"Verkauft",rented:"Vermietet",hidden:"Versteckt",contactOwner:"Eigentümer kontaktieren",sendMessage:"Nachricht senden",freeMsg:"Nachrichten in der App sind kostenlos",locked:"Kontaktdaten sehen nur Premium-Mitglieder",unlock:"Premium aktivieren",perMonth:"IQD / Monat",premiumDesc:"Mit Premium sehen Sie Telefon, E-Mail, WhatsApp und genaue Adresse des Eigentümers und können jederzeit kündigen.",notYet:"Noch nicht verfügbar",payWith:"Bezahlen mit",cancelSub:"Abo kündigen",premiumUntil:"Premium aktiv bis",noListings:"Noch keine Immobilien. Veröffentlichen Sie die erste!",noFav:"Noch keine Favoriten",noMsg:"Noch keine Nachrichten",noContracts:"Noch keine Verträge",needLogin:"Bitte zuerst anmelden oder Konto erstellen",edit:"Bearbeiten",del:"Löschen",back:"Zurück",send:"Senden",typeMsg:"Nachricht schreiben…",contractKind:"Vertragsart",rentOut:"Vermieten",rentIn:"Mieten",draft:"Entwurf",signed:"Unterschrieben",party1:"Erste Partei",party2:"Zweite Partei",idCountry:"Land des Ausweises",idType:"Ausweisart",idNumber:"Ausweisnummer",amount:"Betrag",startDate:"Beginn",endDate:"Ende",notes:"Notizen",newContract:"Neuer Vertrag",minPrice:"Mindestpreis",maxPrice:"Höchstpreis",searchPh:"Titel, Gebiet suchen…",welcome:"Willkommen bei Mulki Mn",heroSub:"Häuser, Wohnungen, Geschäfte, Grundstücke, Gärten und Ackerland kaufen, verkaufen und mieten",err:"Etwas ist schiefgelaufen, erneut versuchen",saved:"Gespeichert ✓",emailExists:"Diese E-Mail ist bereits registriert",badLogin:"Falsche E-Mail oder Passwort",providerOff:"Diese Zahlungsart ist noch nicht verfügbar",choosePhoto:"Foto wählen",currency:"Währung",adminSetup:"Admin-Passwort setzen",adminSetupDesc:"Erstes Öffnen des Bereichs; eigenes Passwort setzen und nicht vergessen.",users:"Benutzer",stats:"Statistik",activate:"Aktivieren",extend:"Verlängern",months:"Monate",method:"Zahlungsart",reference:"Zahlungsreferenz",providers:"Zahlungsanbieter",connected:"Verbunden",notConnected:"Nicht verbunden",payments:"Zahlungen",changePass:"Passwort ändern",ownListing:"Das ist Ihre Immobilie",officeBadge:"Büro",personalBadge:"Privat"}
+ckb:{typing:"دەنووسێت…",dropHint:"وێنە و فایل لێرە دابنێ",dropSub:"ڕابکێشە و بەریبدە، یان دەستی لێبدە بۆ هەڵبژاردن",uploading:"بار دەکرێت…",tagline:"کڕین و فرۆشتن و بەکرێدانی موڵک",home:"سەرەکی",search:"گەڕان",favorites:"دڵخوازەکان",messages:"نامەکان",contracts:"گرێبەستەکان",premium:"Premium",profile:"پڕۆفایل",menu:"لیست",addListing:"موڵک زیاد بکە",myListings:"موڵکەکانم",admin:"پانێڵی بەڕێوەبەر",login:"چوونەژوورەوە",register:"هەژمار دروست بکە",logout:"چوونەدەرەوە",personal:"هەژماری کەسی",office:"هەژماری نوسینگە",name:"ناو",officeName:"ناوی نوسینگە",email:"ئیمێڵ",password:"وشەی نهێنی",phone:"ژمارەی مۆبایل",whatsapp:"واتسئاپ",address:"ناونیشان",photo:"وێنەی پڕۆفایل",logo:"لۆگۆی نوسینگە",save:"پاشەکەوت بکە",house:"خانوو",apartment:"شوقە",shop:"دوکان",land:"زەوی",garden:"باخ",agri:"زەوی کشتوکاڵی",sell:"بۆ فرۆشتن",rent:"بۆ بەکرێدان",all:"هەموو",buy:"کڕین",title:"ناونیشانی موڵک",price:"نرخ",city:"شار",area:"گەڕەک / ناوچە",exactAddress:"ناونیشانی ورد",desc:"وەسف",rooms:"ژوور",baths:"حەمام",size:"ڕووبەر (م²)",photos:"وێنەکان",status:"دۆخ",active:"چالاک",sold:"فرۆشرا",rented:"بەکرێدرا",hidden:"شاردراوە",contactOwner:"پەیوەندی بە خاوەن موڵک",sendMessage:"نامە بنێرە",freeMsg:"نامەناردن لەناو ئەپەکە بەخۆڕاییە",locked:"زانیاری پەیوەندی تەنها بۆ بەشداربووانی Premium دەردەکەوێت",unlock:"Premium چالاک بکە",perMonth:"دینار / مانگ",premiumDesc:"بە Premium ژمارە و ئیمێڵ و واتسئاپ و ناونیشانی وردی خاوەن موڵک دەبینیت و دەتوانیت هەر کاتێک هەڵیوەشێنیتەوە.",notYet:"هێشتا بەردەست نییە",payWith:"پارەدان بە",cancelSub:"هەڵوەشاندنەوەی بەشداربوون",premiumUntil:"Premium چالاکە تا",noListings:"هێشتا هیچ موڵکێک نییە. یەکەم کەس بە موڵکەکەت دابنێیت!",noFav:"هێشتا هیچ دڵخوازێک نییە",noMsg:"هێشتا هیچ نامەیەک نییە",noContracts:"هێشتا هیچ گرێبەستێک نییە",needLogin:"سەرەتا بچۆ ژوورەوە یان هەژمار دروست بکە",edit:"دەستکاری",del:"سڕینەوە",back:"گەڕانەوە",send:"ناردن",typeMsg:"نامەکەت بنووسە…",contractKind:"جۆری گرێبەست",rentOut:"بەکرێدان",rentIn:"بەکرێگرتن",draft:"ڕەشنووس",signed:"واژۆکراو",party1:"لایەنی یەکەم",party2:"لایەنی دووەم",idCountry:"وڵاتی ناسنامە",idType:"جۆری ناسنامە",idNumber:"ژمارەی ناسنامە",amount:"بڕی پارە",startDate:"بەرواری دەستپێک",endDate:"بەرواری کۆتایی",notes:"تێبینی",newContract:"گرێبەستی نوێ",minPrice:"کەمترین نرخ",maxPrice:"زۆرترین نرخ",searchPh:"گەڕان بە ناو، گەڕەک…",welcome:"بەخێربێیت بۆ Mulki Mn",heroSub:"خانوو، شوقە، دوکان، زەوی، باخ و زەوی کشتوکاڵی بۆ کڕین و فرۆشتن و بەکرێدان",err:"هەڵەیەک ڕوویدا، دووبارە هەوڵ بدە",saved:"پاشەکەوت کرا ✓",emailExists:"ئەم ئیمێڵە پێشتر تۆمار کراوە",badLogin:"ئیمێڵ یان وشەی نهێنی هەڵەیە",providerOff:"ئەم ڕێگای پارەدانە هێشتا بەردەست نییە",choosePhoto:"وێنە هەڵبژێرە",currency:"دراو",adminSetup:"وشەی نهێنی بەڕێوەبەر دابنێ",adminSetupDesc:"یەکەم جارە پانێڵەکە دەکەیتەوە؛ وشەیەکی نهێنی تایبەت بە خۆت دابنێ و لەبیری مەکە.",users:"بەکارهێنەرەکان",stats:"ئامارەکان",activate:"چالاککردن",extend:"درێژکردنەوە",months:"مانگ",method:"ڕێگای پارەدان",reference:"ژمارەی پارەدان",providers:"ڕێگاکانی پارەدان",connected:"بەستراوە",notConnected:"نەبەستراوە",payments:"پارەدانەکان",changePass:"گۆڕینی وشەی نهێنی",ownListing:"ئەمە موڵکی خۆتە",officeBadge:"نوسینگە",personalBadge:"کەسی"},
+ar:{typing:"يكتب الآن…",dropHint:"ضع الصور والملفات هنا",dropSub:"اسحب وأفلت، أو اضغط للاختيار",uploading:"جارٍ الرفع…",tagline:"شراء وبيع وتأجير العقارات",home:"الرئيسية",search:"بحث",favorites:"المفضلة",messages:"الرسائل",contracts:"العقود",premium:"Premium",profile:"الملف",menu:"القائمة",addListing:"أضف عقاراً",myListings:"عقاراتي",admin:"لوحة المدير",login:"تسجيل الدخول",register:"إنشاء حساب",logout:"تسجيل الخروج",personal:"حساب شخصي",office:"حساب مكتب عقاري",name:"الاسم",officeName:"اسم المكتب",email:"البريد الإلكتروني",password:"كلمة المرور",phone:"رقم الهاتف",whatsapp:"واتساب",address:"العنوان",photo:"صورة الملف",logo:"شعار المكتب",save:"حفظ",house:"بيت",apartment:"شقة",shop:"محل",land:"أرض",garden:"بستان",agri:"أرض زراعية",sell:"للبيع",rent:"للإيجار",all:"الكل",buy:"شراء",title:"عنوان العقار",price:"السعر",city:"المدينة",area:"الحي / المنطقة",exactAddress:"العنوان الدقيق",desc:"الوصف",rooms:"غرف",baths:"حمامات",size:"المساحة (م²)",photos:"الصور",status:"الحالة",active:"نشط",sold:"مباع",rented:"مؤجر",hidden:"مخفي",contactOwner:"تواصل مع المالك",sendMessage:"أرسل رسالة",freeMsg:"المراسلة داخل التطبيق مجانية",locked:"معلومات التواصل تظهر لمشتركي Premium فقط",unlock:"فعّل Premium",perMonth:"دينار / شهر",premiumDesc:"مع Premium ترى رقم وبريد وواتساب وعنوان المالك الدقيق ويمكنك الإلغاء في أي وقت.",notYet:"غير متاح بعد",payWith:"الدفع عبر",cancelSub:"إلغاء الاشتراك",premiumUntil:"Premium فعال حتى",noListings:"لا توجد عقارات بعد. كن أول من ينشر!",noFav:"لا مفضلة بعد",noMsg:"لا رسائل بعد",noContracts:"لا عقود بعد",needLogin:"سجّل الدخول أو أنشئ حساباً أولاً",edit:"تعديل",del:"حذف",back:"رجوع",send:"إرسال",typeMsg:"اكتب رسالتك…",contractKind:"نوع العقد",rentOut:"تأجير",rentIn:"استئجار",draft:"مسودة",signed:"موقّع",party1:"الطرف الأول",party2:"الطرف الثاني",idCountry:"بلد الهوية",idType:"نوع الهوية",idNumber:"رقم الهوية",amount:"المبلغ",startDate:"تاريخ البدء",endDate:"تاريخ الانتهاء",notes:"ملاحظات",newContract:"عقد جديد",minPrice:"أدنى سعر",maxPrice:"أعلى سعر",searchPh:"ابحث بالاسم أو الحي…",welcome:"مرحباً بك في Mulki Mn",heroSub:"بيوت وشقق ومحلات وأراضٍ وبساتين وأراضٍ زراعية للشراء والبيع والتأجير",err:"حدث خطأ، حاول مجدداً",saved:"تم الحفظ ✓",emailExists:"هذا البريد مسجل مسبقاً",badLogin:"البريد أو كلمة المرور خاطئة",providerOff:"طريقة الدفع هذه غير متاحة بعد",choosePhoto:"اختر صورة",currency:"العملة",adminSetup:"عيّن كلمة مرور المدير",adminSetupDesc:"أول مرة تفتح اللوحة؛ عيّن كلمة مرور خاصة بك ولا تنسها.",users:"المستخدمون",stats:"الإحصائيات",activate:"تفعيل",extend:"تمديد",months:"شهر",method:"طريقة الدفع",reference:"رقم الدفع",providers:"طرق الدفع",connected:"متصل",notConnected:"غير متصل",payments:"المدفوعات",changePass:"تغيير كلمة المرور",ownListing:"هذا عقارك",officeBadge:"مكتب",personalBadge:"شخصي"},
+en:{typing:"Typing…",dropHint:"Drop photos & files here",dropSub:"Drag & drop, or tap to choose",uploading:"Uploading…",tagline:"Buy, sell & rent property",home:"Home",search:"Search",favorites:"Favorites",messages:"Messages",contracts:"Contracts",premium:"Premium",profile:"Profile",menu:"Menu",addListing:"Add property",myListings:"My properties",admin:"Admin panel",login:"Log in",register:"Create account",logout:"Log out",personal:"Personal account",office:"Real-estate office",name:"Name",officeName:"Office name",email:"Email",password:"Password",phone:"Mobile number",whatsapp:"WhatsApp",address:"Address",photo:"Profile photo",logo:"Office logo",save:"Save",house:"House",apartment:"Apartment",shop:"Shop",land:"Land",garden:"Garden",agri:"Agricultural land",sell:"For sale",rent:"For rent",all:"All",buy:"Buy",title:"Property title",price:"Price",city:"City",area:"Area / district",exactAddress:"Exact address",desc:"Description",rooms:"Rooms",baths:"Baths",size:"Size (m²)",photos:"Photos",status:"Status",active:"Active",sold:"Sold",rented:"Rented",hidden:"Hidden",contactOwner:"Contact owner",sendMessage:"Send message",freeMsg:"In-app messaging is free",locked:"Contact details are visible to Premium members only",unlock:"Activate Premium",perMonth:"IQD / month",premiumDesc:"With Premium you see the owner's phone, email, WhatsApp and exact address, and you can cancel anytime.",notYet:"Not yet available",payWith:"Pay with",cancelSub:"Cancel subscription",premiumUntil:"Premium active until",noListings:"No properties yet. Be the first to list yours!",noFav:"No favorites yet",noMsg:"No messages yet",noContracts:"No contracts yet",needLogin:"Please log in or create an account first",edit:"Edit",del:"Delete",back:"Back",send:"Send",typeMsg:"Type your message…",contractKind:"Contract type",rentOut:"Rent out",rentIn:"Rent",draft:"Draft",signed:"Signed",party1:"First party",party2:"Second party",idCountry:"ID country",idType:"ID type",idNumber:"ID number",amount:"Amount",startDate:"Start date",endDate:"End date",notes:"Notes",newContract:"New contract",minPrice:"Min price",maxPrice:"Max price",searchPh:"Search title, area…",welcome:"Welcome to Mulki Mn",heroSub:"Houses, apartments, shops, land, gardens and agricultural land to buy, sell and rent",err:"Something went wrong, try again",saved:"Saved ✓",emailExists:"This email is already registered",badLogin:"Wrong email or password",providerOff:"This payment method is not yet available",choosePhoto:"Choose photo",currency:"Currency",adminSetup:"Set admin password",adminSetupDesc:"First time opening the panel; set your own password and do not forget it.",users:"Users",stats:"Statistics",activate:"Activate",extend:"Extend",months:"months",method:"Payment method",reference:"Payment reference",providers:"Payment providers",connected:"Connected",notConnected:"Not connected",payments:"Payments",changePass:"Change password",ownListing:"This is your property",officeBadge:"Office",personalBadge:"Personal"},
+de:{typing:"Schreibt…",dropHint:"Fotos & Dateien hier ablegen",dropSub:"Ziehen & ablegen oder tippen zum Auswählen",uploading:"Wird hochgeladen…",tagline:"Immobilien kaufen, verkaufen & mieten",home:"Start",search:"Suche",favorites:"Favoriten",messages:"Nachrichten",contracts:"Verträge",premium:"Premium",profile:"Profil",menu:"Menü",addListing:"Immobilie hinzufügen",myListings:"Meine Immobilien",admin:"Admin-Bereich",login:"Anmelden",register:"Konto erstellen",logout:"Abmelden",personal:"Privatkonto",office:"Immobilienbüro",name:"Name",officeName:"Büroname",email:"E-Mail",password:"Passwort",phone:"Handynummer",whatsapp:"WhatsApp",address:"Adresse",photo:"Profilfoto",logo:"Bürologo",save:"Speichern",house:"Haus",apartment:"Wohnung",shop:"Geschäft",land:"Grundstück",garden:"Garten",agri:"Ackerland",sell:"Zu verkaufen",rent:"Zu vermieten",all:"Alle",buy:"Kaufen",title:"Titel der Immobilie",price:"Preis",city:"Stadt",area:"Viertel / Gebiet",exactAddress:"Genaue Adresse",desc:"Beschreibung",rooms:"Zimmer",baths:"Bäder",size:"Fläche (m²)",photos:"Fotos",status:"Status",active:"Aktiv",sold:"Verkauft",rented:"Vermietet",hidden:"Versteckt",contactOwner:"Eigentümer kontaktieren",sendMessage:"Nachricht senden",freeMsg:"Nachrichten in der App sind kostenlos",locked:"Kontaktdaten sehen nur Premium-Mitglieder",unlock:"Premium aktivieren",perMonth:"IQD / Monat",premiumDesc:"Mit Premium sehen Sie Telefon, E-Mail, WhatsApp und genaue Adresse des Eigentümers und können jederzeit kündigen.",notYet:"Noch nicht verfügbar",payWith:"Bezahlen mit",cancelSub:"Abo kündigen",premiumUntil:"Premium aktiv bis",noListings:"Noch keine Immobilien. Veröffentlichen Sie die erste!",noFav:"Noch keine Favoriten",noMsg:"Noch keine Nachrichten",noContracts:"Noch keine Verträge",needLogin:"Bitte zuerst anmelden oder Konto erstellen",edit:"Bearbeiten",del:"Löschen",back:"Zurück",send:"Senden",typeMsg:"Nachricht schreiben…",contractKind:"Vertragsart",rentOut:"Vermieten",rentIn:"Mieten",draft:"Entwurf",signed:"Unterschrieben",party1:"Erste Partei",party2:"Zweite Partei",idCountry:"Land des Ausweises",idType:"Ausweisart",idNumber:"Ausweisnummer",amount:"Betrag",startDate:"Beginn",endDate:"Ende",notes:"Notizen",newContract:"Neuer Vertrag",minPrice:"Mindestpreis",maxPrice:"Höchstpreis",searchPh:"Titel, Gebiet suchen…",welcome:"Willkommen bei Mulki Mn",heroSub:"Häuser, Wohnungen, Geschäfte, Grundstücke, Gärten und Ackerland kaufen, verkaufen und mieten",err:"Etwas ist schiefgelaufen, erneut versuchen",saved:"Gespeichert ✓",emailExists:"Diese E-Mail ist bereits registriert",badLogin:"Falsche E-Mail oder Passwort",providerOff:"Diese Zahlungsart ist noch nicht verfügbar",choosePhoto:"Foto wählen",currency:"Währung",adminSetup:"Admin-Passwort setzen",adminSetupDesc:"Erstes Öffnen des Bereichs; eigenes Passwort setzen und nicht vergessen.",users:"Benutzer",stats:"Statistik",activate:"Aktivieren",extend:"Verlängern",months:"Monate",method:"Zahlungsart",reference:"Zahlungsreferenz",providers:"Zahlungsanbieter",connected:"Verbunden",notConnected:"Nicht verbunden",payments:"Zahlungen",changePass:"Passwort ändern",ownListing:"Das ist Ihre Immobilie",officeBadge:"Büro",personalBadge:"Privat"}
 };
 Object.assign(T.ckb,{staffNav:"ستاف",addNav:"زیادکردن",language:"زمان",notifications:"ئاگادارکردنەوەکان",noNotifications:"هێشتا هیچ ئاگادارکردنەوەیەک نییە",markAllRead:"هەمووی وەک خوێندراوە نیشان بکە",staff:"ستاف و خزمەتگوزاری",staffSub:"ستافی بیناسازی و وەستا و پاککەرەوە بدۆزەرەوە و پێکەوە کار بکەن",construction:"ستافی دروستکردنی خانوو",electrician:"وەستای کارەبا",doors_windows:"وەستای دەرگا و پەنجەرە",decor:"وەستای دیکۆر",painter:"وەستای بۆیەکردن",plasterer:"وەستای لەبغ",cleaning:"ستافی پاککەرەوە",publishStaff:"ستافەکەت تۆمار بکە",editStaff:"دەستکاری ستافەکەم",myStaff:"ستافەکەم",teamName:"ناوی ستاف / تیم",teamSize:"ژمارەی ستاف",experience:"ساڵانی ئەزموون",services:"خزمەتگوزارییەکان",priceNote:"نرخ / تێبینی نرخ",availability:"کاتی بەردەستبوون",workPhotos:"وێنەی کارەکان",noStaff:"هێشتا هیچ ستافێک تۆمار نەکراوە. یەکەم ستاف بە!",contactStaff:"پەیوەندی بە ستافەکە",call:"پەیوەندیکردن",years:"ساڵ ئەزموون",members:"کەس",categories:"بەشەکان",pano:"وێنەی 3D (٣٦٠°)",video:"ڤیدیۆی موڵک",tour:"گەشتی 3D",tourUrl:"لینکی ڤیدیۆ / گەشتی 3D (YouTube یان Matterport)",drag360:"بە پەنجە بیسوڕێنەوە",videoCap:"ڤیدیۆ تا ٦ مێگابایت (MP4/WebM)",panoHint:"وێنەی پانۆرامای ٣٦٠ پلە",photosTab:"وێنەکان",notifMessage:"نامەی نوێ لە",notifPremium:"Premium چالاک کرا",notifPremiumOff:"Premium هەڵوەشێندرایەوە",notifContract:"گرێبەستەکەت پاشەکەوت کرا",notifStaff:"پڕۆفایلی ستافەکەت بڵاوکرایەوە",rateLimited:"هەوڵی زۆر درا، تکایە ١٥ خولەک چاوەڕێ بکە",pass8:"وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت",staffFree:"پەیوەندیکردن بە ستاف بەخۆڕاییە",activeProfile:"پڕۆفایلەکە چالاک و دیارە"});
 Object.assign(T.ar,{staffNav:"الفرق",addNav:"إضافة",language:"اللغة",notifications:"الإشعارات",noNotifications:"لا إشعارات بعد",markAllRead:"تعليم الكل كمقروء",staff:"الفرق والخدمات",staffSub:"اعثر على فرق البناء والحرفيين والتنظيف واعملوا معاً",construction:"فريق بناء البيوت",electrician:"كهربائي",doors_windows:"حرفي أبواب ونوافذ",decor:"حرفي ديكور",painter:"دهّان",plasterer:"حرفي لبخ (جص)",cleaning:"فريق تنظيف",publishStaff:"سجّل فريقك",editStaff:"تعديل فريقي",myStaff:"فريقي",teamName:"اسم الفريق",teamSize:"عدد أعضاء الفريق",experience:"سنوات الخبرة",services:"الخدمات",priceNote:"السعر / ملاحظة السعر",availability:"أوقات التوفر",workPhotos:"صور الأعمال",noStaff:"لا فرق مسجلة بعد. كن أول فريق!",contactStaff:"تواصل مع الفريق",call:"اتصال",years:"سنة خبرة",members:"شخص",categories:"الأقسام",pano:"صورة 3D ‏(360°)",video:"فيديو العقار",tour:"جولة 3D",tourUrl:"رابط فيديو / جولة 3D ‏(YouTube أو Matterport)",drag360:"اسحب للتدوير",videoCap:"فيديو حتى 6 ميغابايت (MP4/WebM)",panoHint:"صورة بانوراما 360 درجة",photosTab:"الصور",notifMessage:"رسالة جديدة من",notifPremium:"تم تفعيل Premium",notifPremiumOff:"تم إلغاء Premium",notifContract:"تم حفظ عقدك",notifStaff:"تم نشر ملف فريقك",rateLimited:"محاولات كثيرة، انتظر 15 دقيقة",pass8:"كلمة المرور 8 أحرف على الأقل",staffFree:"التواصل مع الفرق مجاني",activeProfile:"الملف نشط وظاهر"});
@@ -666,7 +718,7 @@ function toggleDrawer(open){if(open)langOpen=false;document.getElementById("draw
 function toggleLang(){langOpen=!langOpen;renderDrawer();}
 function navItems(){return[["home","house",t("home")],["staff","wrench",t("staffNav")],["add","plus",t("addNav")],["messages","chat",t("messages")],["profile","user",t("profile")]];}
 function renderNav(){document.getElementById("bottomNav").innerHTML=navItems().map(([v,icn,lb])=>
-  `<button class="${view===v?"on":""}" onclick="go('${v}')"><span class="ic">${ic(icn)}</span>${esc(lb)}</button>`).join("");}
+  `<button class="${view===v?"on":""}" data-tip="${esc(lb)}" onclick="go('${v}')"><span class="ic">${ic(icn)}</span>${esc(lb)}</button>`).join("");}
 function renderDrawer(){
   const items=[["home","house",t("home")],["staff","wrench",t("staffNav")],["add","plus",t("addNav")],["mylistings","houses",t("myListings")],
    ["favorites","heart",t("favorites")],["messages","chat",t("messages")],["notifications","bell",t("notifications")+(unreadCount?" ("+unreadCount+")":"")],
@@ -746,6 +798,8 @@ async function loadListings(extra={}){
 }
 async function show(v){
   const app=document.getElementById("app");
+  if(v!=="chat"&&typeof stopChatPoll==="function")stopChatPoll();
+  app.classList.remove("pageZoom");void app.offsetWidth;app.classList.add("pageZoom");
   try{
   if(v==="home"){
     const chips=[["","",t("all")],["","sell",t("buy")],["","rent",t("rent")],...TYPES.map(([ty])=>[ty,"",t(ty)])];
@@ -892,13 +946,14 @@ async function compressPhoto(file,maxDim=1200,watermark=false){
   return cv.toDataURL("image/jpeg",0.72);
 }
 async function pickPhotos(input){
-  pendingPhotos=[];
-  for(const f of [...input.files].slice(0,8))pendingPhotos.push(await compressPhoto(f,1200,true));
+  pendingPhotos=await ringFiles(input.files,f=>compressPhoto(f,1200,true));
   document.getElementById("photoPrev").innerHTML=pendingPhotos.map(p=>`<img src="${p}" style="height:90px;border-radius:12px">`).join("");
 }
 async function pickOne(input,which){
   if(!input.files[0])return;
+  showRing(35,t("uploading"));
   const data=await compressPhoto(input.files[0],512,false);
+  showRing(100,t("uploading"));setTimeout(hideRing,260);
   if(which==="photo")pendingPhoto=data;else pendingLogo=data;
   const el=document.getElementById(which+"Prev");if(el)el.src=data;
 }
@@ -977,7 +1032,7 @@ function renderProfile(){
     <div class="row" style="justify-content:center">
       <button class="chip ${authMode==="login"?"on":""}" onclick="authMode='login';renderProfile()">${esc(t("login"))}</button>
       <button class="chip ${authMode==="register"?"on":""}" onclick="authMode='register';renderProfile()">${esc(t("register"))}</button>
-    </div><div class="card">
+    </div><div class="card glassCard">
     ${authMode==="register"?`
       <div class="row">
         <button class="chip ${regType==="personal"?"on":""}" onclick="regType='personal';renderProfile()">${ic('user')} ${esc(t("personal"))}</button>
@@ -1002,15 +1057,16 @@ function renderProfile(){
     return;
   }
   pendingPhoto=me.photo;pendingLogo=me.logo;
-  app.innerHTML=`<h2>${ic('user')} ${esc(t("profile"))}</h2><div class="card" style="text-align:center">
-    <img class="avatar" id="photoPrev" src="${me.photo||LOGO}">
+  app.innerHTML=`<h2>${ic('user')} ${esc(t("profile"))}</h2><div class="card glassCard profileCard" style="text-align:center">
+    <div class="profileCover"><img src="${HERO_PHOTO}" alt=""></div>
+    <img class="avatar profileAvatar" id="photoPrev" src="${me.photo||LOGO}">
     ${me.type==="office"?`<img class="avatar" id="logoPrev" src="${me.logo||LOGO}">`:""}
     <h2>${esc(me.office_name||me.name)}</h2>
     <p class="mut">${me.type==="office"?ic('building')+" "+esc(t("office")):ic('user')+" "+esc(t("personal"))} · ${esc(me.email)}</p>
     ${me.premium_active?`<p>${ic('star')} ${esc(t("premiumUntil"))} ${esc(String(me.premium_until).slice(0,10))}</p>`
       :`<button class="btn" onclick="go('premium')">${ic('star')} ${esc(t("unlock"))}</button>`}
   </div>
-  <div class="card"><h2>${ic('chart')} ${esc(t("insights"))}</h2>
+  <div class="card glassCard"><h2>${ic('chart')} ${esc(t("insights"))}</h2>
     <div class="statgrid">
       <div class="stat"><div class="ic">${ic('houses')}</div><div class="num">${boot&&boot.counts?boot.counts.listings:0}</div><div class="mut">${esc(t("bestOffers"))}</div></div>
       <div class="stat"><div class="ic">${ic('wrench')}</div><div class="num">${boot&&boot.counts?boot.counts.staff:0}</div><div class="mut">${esc(t("staff"))}</div></div>
@@ -1076,20 +1132,19 @@ async function renderChat(){
   if(needAuth())return;
   const app=document.getElementById("app");
   app.innerHTML=`<button class="btn small ghost" onclick="__mulkiBack()">${ic('back','flip')} ${esc(t("back"))}</button>
-   <div class="card"><div id="msgs">…</div>
+   <div class="card glassCard"><div id="msgs">…</div>
+   <div class="typingRow" id="typingRow"><span class="typingDots"><i></i><i></i><i></i></span><span>${esc(t("typing"))}</span></div>
    <div class="row" style="margin-top:12px"><input id="msgBody" placeholder="${esc(t("typeMsg"))}" style="flex:1;margin:0"
-     onkeydown="if(event.key==='Enter')sendMsg()">
-   <button class="btn" onclick="sendMsg()">${esc(t("send"))}</button></div></div>`;
-  const r=await api("messages",{conversation_id:curConv});
-  const ms=r.ok?r.messages:[];
-  document.getElementById("msgs").innerHTML=ms.length?ms.map(m=>
-    `<div class="msg ${m.mine?"mine":""}">${esc(m.body)}<div class="mut" style="font-size:11px">${esc(String(m.created_at).slice(0,16).replace("T"," "))}</div></div>`).join("")
-    :`<div class="empty"><span class="ic">${ic('chat')}</span>${esc(t("noMsg"))}</div>`;
+     oninput="onChatInput()" onkeydown="if(event.key==='Enter')sendMsg()">
+   <button class="btn" data-tip="${esc(t("send"))}" onclick="sendMsg()">${esc(t("send"))}</button></div></div>`;
+  lastMsgSig="";await loadChatMsgs(true);startChatPoll();
 }
 async function sendMsg(){
   const el=document.getElementById("msgBody");const body=el.value.trim();if(!body)return;
+  el.value="";chatTyping=false;typingRpc(false);
   const r=await api("send_message",{conversation_id:curConv,body});
-  if(r.ok)renderChat();else toast(t("err"));
+  if(r.ok){if(r.message_id&&typeof triggerPush==="function")triggerPush(r.message_id);lastMsgSig="";await loadChatMsgs(false);window.scrollTo(0,document.body.scrollHeight);}
+  else toast(t("err"));
 }
 async function renderContracts(){
   if(needAuth())return;
@@ -1514,8 +1569,7 @@ async function pickStaffPhoto(input){
   document.getElementById("sfPhotoPrev").src=pendingStaffPhoto;
 }
 async function pickStaffPhotos(input){
-  pendingStaffPhotos=[];
-  for(const f of [...input.files].slice(0,8))pendingStaffPhotos.push(await compressPhoto(f,1200,false));
+  pendingStaffPhotos=await ringFiles(input.files,f=>compressPhoto(f,1200,false));
   document.getElementById("sfPhotosPrev").innerHTML=pendingStaffPhotos.map(p=>`<img src="${p}" style="height:90px">`).join("");
 }
 async function saveStaff(){
@@ -2031,6 +2085,105 @@ async function pickFloor(input){
   if(!input.files[0])return;
   pendingFloor=await compressPhoto(input.files[0],1600,false);
   document.getElementById("floorPrev").innerHTML=`<img src="${pendingFloor}" style="height:110px;border-radius:16px">`;
+}
+
+
+/* ===== v1.11: glass ring, drag-drop, glass tip, real typing dots ===== */
+function showRing(pct,label){
+  const w=document.getElementById("ringWrap");if(!w)return;
+  const p=Math.max(0,Math.min(100,Math.round(pct||0)));
+  const c=2*Math.PI*44;
+  const fg=document.getElementById("ringFg");
+  fg.style.strokeDasharray=c;fg.style.strokeDashoffset=c*(1-p/100);
+  document.getElementById("ringPct").textContent=p+"%";
+  document.getElementById("ringLabel").textContent=label||t("uploading");
+  w.classList.remove("hidden");
+}
+function hideRing(){const w=document.getElementById("ringWrap");if(w)w.classList.add("hidden");}
+async function ringFiles(files,fn){
+  const list=[...files].slice(0,8);const out=[];
+  showRing(4,t("uploading"));
+  try{
+    for(let i=0;i<list.length;i++){out.push(await fn(list[i]));showRing(((i+1)/Math.max(1,list.length))*100,t("uploading"));}
+  }finally{setTimeout(hideRing,260);}
+  return out;
+}
+function enhanceDropzones(){
+  document.querySelectorAll('#app input[type="file"]:not([data-dz])').forEach(inp=>{
+    inp.dataset.dz="1";
+    const dz=document.createElement("div");dz.className="dropzone";dz.dataset.tip=t("dropHint");
+    const isVideo=(inp.accept||"").includes("video");
+    dz.innerHTML=`<span class="dzic">${ic(isVideo?'video':'camera')}</span><span class="dzt"><b>${esc(t("dropHint"))}</b><span>${esc(t("dropSub"))}</span></span>`;
+    inp.parentNode.insertBefore(dz,inp);dz.appendChild(inp);
+    ["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
+    ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
+    dz.addEventListener("drop",e=>{
+      const files=e.dataTransfer&&e.dataTransfer.files;
+      if(!files||!files.length)return;
+      try{const dt=new DataTransfer();[...files].forEach(f=>dt.items.add(f));inp.files=dt.files;}catch(err){}
+      inp.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+  });
+}
+let _dzTimer=null;
+new MutationObserver(()=>{clearTimeout(_dzTimer);_dzTimer=setTimeout(enhanceDropzones,60);})
+  .observe(document.getElementById("app"),{childList:true,subtree:true});
+let _tipTimer=null;
+function showGlassTip(el){
+  const tip=document.getElementById("glassTip");if(!tip||!el||!el.dataset.tip)return;
+  const r=el.getBoundingClientRect();
+  tip.textContent=el.dataset.tip;
+  tip.style.left=Math.max(70,Math.min(innerWidth-70,r.left+r.width/2))+"px";
+  tip.style.top=Math.max(12,r.top-42)+"px";
+  tip.classList.add("on");
+  clearTimeout(_tipTimer);_tipTimer=setTimeout(()=>tip.classList.remove("on"),1900);
+}
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-tip]");if(el)showGlassTip(el);});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-tip]");if(el)showGlassTip(el);});
+document.addEventListener("touchstart",e=>{const el=e.target.closest("[data-tip]");if(el)showGlassTip(el);},{passive:true});
+let chatPoll=null,chatTyping=false,chatTypingTimer=null,lastMsgSig="";
+async function typingRpc(state){
+  try{
+    const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/chat_typing",{method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY},
+      body:JSON.stringify({p_conversation:curConv,p_typing:!!state,p_token:token})});
+    if(!r.ok)return null;return await r.json();
+  }catch(e){return null;}
+}
+function setTypingUI(on){
+  const row=document.getElementById("typingRow");
+  if(row)row.classList.toggle("on",!!on);
+}
+function onChatInput(){
+  if(!chatTyping){chatTyping=true;typingRpc(true);}
+  clearTimeout(chatTypingTimer);
+  chatTypingTimer=setTimeout(()=>{chatTyping=false;typingRpc(false);},3200);
+}
+function stopChatPoll(){
+  if(chatPoll){clearInterval(chatPoll);chatPoll=null;}
+  if(chatTyping){chatTyping=false;typingRpc(false);}
+  clearTimeout(chatTypingTimer);
+}
+async function loadChatMsgs(first){
+  const box=document.getElementById("msgs");if(!box)return;
+  const r=await api("messages",{conversation_id:curConv});
+  const ms=r.ok?r.messages:[];
+  const sig=ms.length+":"+(ms.length?ms[ms.length-1].id:"");
+  if(!first&&sig===lastMsgSig)return;
+  lastMsgSig=sig;
+  box.innerHTML=ms.length?ms.map(m=>
+    `<div class="msg ${m.mine?"mine":""}">${esc(m.body)}<div class="mut" style="font-size:11px">${esc(String(m.created_at).slice(0,16).replace("T"," "))}</div></div>`).join("")
+    :`<div class="empty"><span class="ic">${ic('chat')}</span>${esc(t("noMsg"))}</div>`;
+  if(first)window.scrollTo(0,document.body.scrollHeight);
+}
+function startChatPoll(){
+  stopChatPoll();
+  chatPoll=setInterval(async()=>{
+    if(view!=="chat"){stopChatPoll();return;}
+    const r=await typingRpc(chatTyping);
+    if(r&&r.ok)setTypingUI(r.other_typing);
+    loadChatMsgs(false);
+  },3000);
 }
 
 (async function init(){
